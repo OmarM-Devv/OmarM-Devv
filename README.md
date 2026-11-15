@@ -17,7 +17,6 @@
 - **Background:** 19 months as a **design engineer** before moving into tech.
 - **Self-study:** I started learning **computer science fundamentals in December 2025**, alongside that role, and have been **building projects since June 2026**.
 - **What I've built:** **five complete projects** inc. one that takes real public data, checks it, stores it and makes it available through a web API. One of them **was deployed to Amazon Web Services (AWS)** and **redeploys automatically** every time I push a change.
-- **How I work:** every change is **checked by automated tests**, I **write down the main decisions and why I made them**, and I keep **screenshots as evidence** that each system works.
 
 **Start here:** [MatchLens](https://github.com/OmarM-Devv/matchlens-analysis) for a football data engine, then [Rail data pipeline and API](https://github.com/OmarM-Devv/rail-data-pipeline-api) for an API serving official station usage data, deployed to AWS.
 
@@ -25,7 +24,7 @@
 
 ## 🚀 Projects
 
-| Project | What it is, in plain English | Main skills |
+| Project | What it is | Main skills |
 |---|---|---|
 | **[MatchLens](https://github.com/OmarM-Devv/matchlens-analysis)** | Loads all **1,042 shots** from Leicester City's **38 matches** in their 2015/16 title-winning season into a database, and turns them into match reports and form tables | **SQL**, PostgreSQL, Python, FastAPI, Docker, automated tests |
 | **[Rail data pipeline and API](https://github.com/OmarM-Devv/rail-data-pipeline-api)** | Cleans official figures on how many people use each of Great Britain's **2,589 railway stations**, and serves them through an API deployed to **AWS**, redeploying on every change | Python, pandas, **AWS**, **Terraform**, Docker, **CI/CD** |
@@ -37,7 +36,7 @@
 
 [![ci](https://github.com/OmarM-Devv/matchlens-analysis/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/OmarM-Devv/matchlens-analysis/actions/workflows/ci.yml)
 
-**In short:** I took StatsBomb's free match data for Leicester City's 2015/16 Premier League season, loaded it into a PostgreSQL database and built a small web app that reports on each match, rolling form and home vs away results. It runs on my own machine in Docker; it isn't deployed online.
+**In short:** I took StatsBomb's free match data for Leicester City's 2015/16 Premier League season, loaded it into a PostgreSQL database and built a small web app that reports on each match, rolling form and home vs away results.
 
 - **Safe data loading:** the data is **checked before anything is saved**. If anything goes wrong, **nothing is saved**, so the database is never left half-updated.
 - **Analysis in SQL:** form and home vs away results are **calculated in SQL**, and **tests check the totals are right**.
@@ -71,7 +70,7 @@ flowchart LR
 
 [![CI/CD](https://github.com/OmarM-Devv/rail-data-pipeline-api/actions/workflows/deploy.yml/badge.svg?branch=main)](https://github.com/OmarM-Devv/rail-data-pipeline-api/actions/workflows/deploy.yml)
 
-**In short:** I took the Office of Rail and Road's station usage figures (April 2024 to March 2025), cleaned and checked them, and deployed an API that answers questions such as "which are the busiest stations?". I deployed it to an AWS server on 28/09/2026, and GitHub deploys every change to it automatically.
+**In short:** I took the Office of Rail and Road's station usage figures (April 2024 to March 2025), cleaned and checked them, and deployed an API that answers questions such as "which are the busiest stations?". I deployed it to an AWS server, and GitHub deploys every change to it automatically.
 
 **Live demo:** [health check](http://16.61.66.47:8000/health) · [API docs](http://16.61.66.47:8000/docs). This demo may be switched off to save costs; the repository keeps screenshots of it running.
 
@@ -142,20 +141,8 @@ flowchart LR
 
 ---
 
-## 📅 Self-study timeline
 
-| Date | Milestone |
-|---|---|
-| 15/12/2025 | **[Configuration management notes](https://github.com/OmarM-Devv/Configuration-Management):** my first repository. I edited XML configuration files to map image files to database IDs and correct data, and learned how configuration drives software |
-| 20/06/2026 – 07/09/2026 | **Built my first coding project in a private repository**, a rail station usage pipeline in Python and pandas, over about 11 weeks. I **published it once it was working**: [rail-data-pipeline](https://github.com/OmarM-Devv/rail-data-pipeline) |
-| 05/09/2026 | **[Linux SSH lab](https://github.com/OmarM-Devv/linux-ssh-verification-lab):** VirtualBox, Kali, Ubuntu, Nmap and systemctl |
-| 06/09/2026 | **[AWS EC2 web server lab](https://github.com/OmarM-Devv/aws-ec2-ubuntu-web-server-lab):** SSH, Apache, security groups and clean-up |
-| 09/2026 | **Built MatchLens, and the rail project's API and tests, locally** over about four weeks |
-| 28/09/2026 | **Published my two main projects**, [MatchLens](https://github.com/OmarM-Devv/matchlens-analysis) and [Rail data pipeline and API](https://github.com/OmarM-Devv/rail-data-pipeline-api), and **deployed the rail API to AWS**. The first deploy failed because the AWS trust policy didn't match GitHub's login token; I diagnosed it, updated the policy and redeployed the same evening |
+## 📚 Current Status
 
-## 📚 Currently learning
-
-- **Python and pandas:** cleaning, reshaping and checking data, and explaining my code clearly.
-- **SQL and PostgreSQL:** designing tables, window functions and reading query plans.
-- **Docker and Terraform:** building container images and defining cloud infrastructure in code.
-- **AWS:** EC2, IAM and security-group rules, and cleaning up resources I no longer need.
+- **Project Work** Building an AI agent project (stay tuned)
+- **Job Search:** Actively applying & preparing for apprenticeship assessments & interviews 

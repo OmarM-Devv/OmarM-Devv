@@ -1,8 +1,8 @@
 <h1 align="center">Hi, I'm Omar 👋</h1>
 
 <p align="center">
-  <strong>Career changer building cloud, data and automation projects, heading towards AI security</strong><br>
-  London, UK · Seeking <strong>technology apprenticeships</strong>
+  <strong>Incoming Forward Deployment Engineer Apprentice at Cisco</strong> · building towards AI security<br>
+  London, UK · Starting <strong>23 February 2027</strong>
 </p>
 
 <p align="center">
@@ -16,6 +16,7 @@
 
 - **Where I started:** 19 months as a **degree apprentice design engineer** in building services at Introba. The part I liked most was the automation: I configured and tested **three Dynamo and Ideate workflows** used on **four live projects by five teams**, saving each project about **four hours of manual checking a week**.
 - **How I moved into tech:** I started learning **computer science fundamentals in December 2025** and have been **building projects since June 2026**. One of them is **deployed to Amazon Web Services (AWS)** and **redeploys itself** every time I push a change.
+- **What's next:** I join **Cisco** on **23 February 2027** as a **Forward Deployment Engineer Apprentice** (Level 6 degree apprenticeship), building AI workflows and automation for teams across Cisco IT.
 - **Where I'm heading:** I want to be **T-shaped**. That means a broad base in cloud, data and automation, with depth in **AI security**: stopping AI agents from going rogue, and helping defenders respond when one does.
 
 **Start here:** [MatchLens](https://github.com/OmarM-Devv/matchlens-analysis) for a football data engine, then [Rail data pipeline and API](https://github.com/OmarM-Devv/rail-data-pipeline-api) for an API serving official station usage data, deployed to AWS.
@@ -26,7 +27,6 @@
 
 - **An approval-gated AI agent.** An AWS alarm wakes an agent that reads the metrics and logs and **proposes** a fix. It can't make the change itself. Code checks the proposal against a short allowlist and size limits, a human approves or rejects it in Slack, and only then does Terraform apply it.
 - **Guardrails tested like features.** Tests cover malformed model output, actions that aren't allowed, changes beyond the cap, a second proposal while one is still open, and **instructions hidden in the logs** (prompt injection).
-- **Job search:** applying for technology apprenticeships, especially roles that put AI agents and automation to work for real teams.
 
 ---
 

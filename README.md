@@ -25,8 +25,8 @@
 
 ## 🔭 What I'm working on now
 
-- **An approval-gated AI agent.** An AWS alarm wakes an agent that reads the metrics and logs and **proposes** a fix. It can't make the change itself. Code checks the proposal against a short allowlist and size limits, a human approves or rejects it in Slack, and only then does Terraform apply it.
-- **Guardrails tested like features.** Tests cover malformed model output, actions that aren't allowed, changes beyond the cap, a second proposal while one is still open, and **instructions hidden in the logs** (prompt injection).
+- **In progress: an approval-gated AI agent.** When an AWS alarm fires, the agent reads the metrics and logs and **proposes** a fix, but it can't make the change itself. Code checks the proposal against a short allowlist and size limits, a human approves or rejects it in Slack, and only then does Terraform apply it.
+- **Guardrails tested like features.** The tests will cover malformed model output, actions that aren't allowed, changes beyond the cap, a second proposal while one is still open, and **instructions hidden in the logs** (prompt injection).
 
 ---
 

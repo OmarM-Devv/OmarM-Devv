@@ -1,8 +1,8 @@
 <h1 align="center">Hi, I'm Omar 👋</h1>
 
 <p align="center">
-  <strong>Self-taught engineer building data pipelines, APIs and cloud deployments</strong><br>
-  London, UK · Seeking <strong> technology apprenticeships</strong>
+  <strong>Career changer building cloud, data and automation projects, heading towards AI security</strong><br>
+  London, UK · Seeking <strong>technology apprenticeships</strong>
 </p>
 
 <p align="center">
@@ -14,11 +14,19 @@
 
 ## 👤 About me
 
-- **Background:** 19 months as a **design engineer** before moving into tech.
-- **Self-study:** I started learning **computer science fundamentals in December 2025**, alongside that role, and have been **building projects since June 2026**.
-- **What I've built:** **five complete projects** inc. one that takes real public data, checks it, stores it and makes it available through a web API. One of them **was deployed to Amazon Web Services (AWS)** and **redeploys automatically** every time I push a change.
+- **Where I started:** 19 months as a **degree apprentice design engineer** in building services at Introba. The part I liked most was the automation: I configured and tested **three Dynamo and Ideate workflows** used on **four live projects by five teams**, saving each project about **four hours of manual checking a week**.
+- **How I moved into tech:** I started learning **computer science fundamentals in December 2025** and have been **building projects since June 2026**. One of them is **deployed to Amazon Web Services (AWS)** and **redeploys itself** every time I push a change.
+- **Where I'm heading:** I want to be **T-shaped**. That means a broad base in cloud, data and automation, with depth in **AI security**: stopping AI agents from going rogue, and helping defenders respond when one does.
 
 **Start here:** [MatchLens](https://github.com/OmarM-Devv/matchlens-analysis) for a football data engine, then [Rail data pipeline and API](https://github.com/OmarM-Devv/rail-data-pipeline-api) for an API serving official station usage data, deployed to AWS.
+
+---
+
+## 🔭 What I'm working on now
+
+- **An approval-gated AI agent.** An AWS alarm wakes an agent that reads the metrics and logs and **proposes** a fix. It can't make the change itself. Code checks the proposal against a short allowlist and size limits, a human approves or rejects it in Slack, and only then does Terraform apply it.
+- **Guardrails tested like features.** Tests cover malformed model output, actions that aren't allowed, changes beyond the cap, a second proposal while one is still open, and **instructions hidden in the logs** (prompt injection).
+- **Job search:** applying for technology apprenticeships, especially roles that put AI agents and automation to work for real teams.
 
 ---
 
@@ -104,26 +112,18 @@ flowchart LR
 
 ---
 
+## 🔐 Security in what I've built
+
+The habits I want to bring to AI security, already in my projects:
+
+- **No stored cloud keys:** GitHub Actions gets short-lived AWS credentials through OIDC, and only `main` of one repository can deploy. ([Rail API, ADR 0002](https://github.com/OmarM-Devv/rail-data-pipeline-api/blob/main/docs/adr/0002-github-oidc-with-immutable-subject.md))
+- **Least privilege:** the MatchLens web app connects to the database with a **read-only role**, so a bug in the app can't change the data.
+- **Check before trusting:** both pipelines validate the whole dataset before writing anything, and the rail API rolls back to the previous version if a new one fails its health check.
+- **Verify from the outside:** in the EC2 and Linux labs I restricted who could connect, then checked from another machine (including with Nmap) that only what I intended was open.
+
+---
+
 ## 🛠️ Tech stack
-
-<p align="center">
-  <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python">
-  <img src="https://img.shields.io/badge/pandas-150458?style=for-the-badge&logo=pandas&logoColor=white" alt="pandas">
-  <img src="https://img.shields.io/badge/SQL-336791?style=for-the-badge" alt="SQL">
-  <img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white" alt="PostgreSQL">
-  <img src="https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white" alt="FastAPI">
-  <img src="https://img.shields.io/badge/pytest-0A9EDC?style=for-the-badge&logo=pytest&logoColor=white" alt="pytest">
-  <img src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker">
-  <img src="https://img.shields.io/badge/Terraform-844FBA?style=for-the-badge&logo=terraform&logoColor=white" alt="Terraform">
-  <img src="https://img.shields.io/badge/AWS-232F3E?style=for-the-badge" alt="AWS">
-  <img src="https://img.shields.io/badge/GitHub_Actions-2088FF?style=for-the-badge&logo=githubactions&logoColor=white" alt="GitHub Actions">
-  <img src="https://img.shields.io/badge/Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black" alt="Linux">
-  <img src="https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white" alt="Git">
-</p>
-
-<details>
-<summary><strong>Where I've used each tool</strong></summary>
-<br>
 
 | Area | Tools | Where I've used them |
 |---|---|---|
@@ -136,13 +136,3 @@ flowchart LR
 | AWS | EC2, ECR, IAM, Systems Manager, Elastic IP | Rail deployment; EC2 web server lab |
 | CI/CD | GitHub Actions, OIDC | Tests on every push; build, push and deploy on `main` |
 | Linux and networking | Ubuntu, systemctl, SSH, Nmap, VirtualBox | Linux SSH and AWS EC2 labs |
-
-</details>
-
----
-
-
-## 📚 Current Status
-
-- **Project Work** Building an AI agent project (stay tuned)
-- **Job Search:** Actively applying & preparing for apprenticeship assessments & interviews 

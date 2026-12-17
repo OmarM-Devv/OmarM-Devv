@@ -26,11 +26,9 @@ If you've only got a minute, have a look at the [rail data pipeline and API](htt
 
 ---
 
-## What I'm working on now
+## What I'm working on next
 
-I'm in the middle of building an AI agent that has to ask before it changes anything. When an AWS alarm goes off, it reads the metrics and logs and suggests a fix, but it can't make the change itself. My code checks the suggestion against a short list of allowed actions and a size limit, I approve or reject it in Slack, and only then does Terraform apply it.
-
-The guardrails are the part I care about most. The tests will cover the ways it could go wrong: the model sending back rubbish, asking for an action that isn't allowed, going past the size cap, making a second suggestion while one's still open, and someone hiding instructions in the logs (prompt injection).
+I'm planning my next project now. It's an AI security one, focused on spotting AI agents that have gone rogue and helping defenders respond when they do. I'll link it here once there's something worth showing.
 
 ---
 

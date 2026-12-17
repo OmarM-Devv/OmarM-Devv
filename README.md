@@ -14,15 +14,15 @@
 
 ## About me
 
-I spent 19 months as a degree apprentice design engineer, and the part I liked most was the automation. That's what pulled me into tech.
+I spent 19 months as a design engineer apprentice, and the part I liked most was the automation. That's what pulled me into tech.
 
-I started learning computer science fundamentals in December 2025 and I've been building projects since June 2026. One of them runs on AWS and redeploys itself every time I push a change.
+I started learning computer science fundamentals in December 2025 and I've been building projects ever since, including data pipelines and APIs deployed to AWS.
 
 In February 2027 I'm joining Cisco as a Forward Deployment Engineer Apprentice, building AI workflows and automation.
 
-Long term I want to be T-shaped, with a broad base across cloud and data and real depth in AI security. For me that means stopping AI agents from going rogue, and helping the defence when one already has.
+Long term I want to be T-shaped, with a broad base across cloud/infrastructure and real depth in AI security. For me that means stopping AI agents from going rogue, and helping the defence when one already has.
 
-If you've only got a minute, have a look at [MatchLens](https://github.com/OmarM-Devv/matchlens-analysis) first (a football data engine), then the [rail data pipeline and API](https://github.com/OmarM-Devv/rail-data-pipeline-api), which serves official station usage data from AWS.
+If you've only got a minute, have a look at the [rail data pipeline and API](https://github.com/OmarM-Devv/rail-data-pipeline-api) first, which serves official station usage data from AWS. Then [MatchLens](https://github.com/OmarM-Devv/matchlens-analysis), a football data engine.
 
 ---
 
@@ -38,43 +38,11 @@ The guardrails are the part I care about most. The tests will cover the ways it 
 
 | Project | What it is | Main skills |
 |---|---|---|
-| [MatchLens](https://github.com/OmarM-Devv/matchlens-analysis) | Loads all 1,042 shots from Leicester City's 38 matches in their 2015/16 title winning season into a database, then turns them into match reports and form tables | SQL, PostgreSQL, Python, FastAPI, Docker, automated tests |
 | [Rail data pipeline and API](https://github.com/OmarM-Devv/rail-data-pipeline-api) | Cleans official figures on how many people use each of Great Britain's 2,589 railway stations and serves them through an API on AWS that redeploys on every change | Python, pandas, AWS, Terraform, Docker, CI/CD |
+| [MatchLens](https://github.com/OmarM-Devv/matchlens-analysis) | Loads all 1,042 shots from Leicester City's 38 matches in their 2015/16 title winning season into a database, then turns them into match reports and form tables | SQL, PostgreSQL, Python, FastAPI, Docker, automated tests |
 | [Rail station usage pipeline](https://github.com/OmarM-Devv/rail-data-pipeline) | The first version of the rail project. It downloads, cleans and checks the data | Python, pandas, data cleaning |
 | [AWS EC2 web server lab](https://github.com/OmarM-Devv/aws-ec2-ubuntu-web-server-lab) | I set up a Linux web server in the cloud, locked down who could reach it, tested it, then took it down | AWS, Linux, SSH, networking |
 | [Linux SSH lab](https://github.com/OmarM-Devv/linux-ssh-verification-lab) | Two virtual machines on one network. I switched a remote login service on and off and checked it from the other machine | Linux, networking, Nmap |
-
-### [MatchLens](https://github.com/OmarM-Devv/matchlens-analysis): football analysis on a database
-
-[![ci](https://github.com/OmarM-Devv/matchlens-analysis/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/OmarM-Devv/matchlens-analysis/actions/workflows/ci.yml)
-
-I took StatsBomb's free match data for Leicester City's 2015/16 Premier League season, loaded it into PostgreSQL and built a small web app that reports on each match, plus rolling form and home vs away results.
-
-The data gets checked before anything's saved. If something goes wrong nothing is saved at all, so the database never ends up half updated. Form and home vs away results are worked out in SQL, and 16 automated tests run against a real database every time I push, including checks that the totals add up.
-
-<a href="https://github.com/OmarM-Devv/matchlens-analysis"><img src="https://raw.githubusercontent.com/OmarM-Devv/matchlens-analysis/main/docs/images/match-report.png" width="640" alt="MatchLens match report: Manchester City 1–3 Leicester City, 6 February 2016"></a>
-
-<details>
-<summary><strong>Technical details</strong> (how it's built and why)</summary>
-<br>
-
-```mermaid
-flowchart LR
-    src[StatsBomb open data<br/>38 matches] --> load[Loader<br/>validate, then one transaction]
-    load --> db[(PostgreSQL 16<br/>teams, matches, shots)]
-    db --> api[FastAPI<br/>read-only database role]
-    api --> out[Match reports, rolling form,<br/>home vs away]
-    sql[sql/ folder] -.->|schema| load
-    sql -.->|named queries| api
-```
-
-- Each import is validated first, then written in one PostgreSQL transaction under an advisory lock. If it fails, everything rolls back, and if two imports run at once the second one waits instead of clashing. ([ADR 0001](https://github.com/OmarM-Devv/matchlens-analysis/blob/main/docs/adr/0001-single-transaction-with-advisory-lock.md))
-- The schema and named queries live in `sql/`. The Python app loads them by name and has no SQL of its own. ([ADR 0004](https://github.com/OmarM-Devv/matchlens-analysis/blob/main/docs/adr/0004-keep-sql-in-named-sql-files.md))
-- Rolling form uses `ROWS` window frames. Shots are aggregated before joining so points never get double counted, and I checked the query plans with `EXPLAIN ANALYZE`. ([ADR 0003](https://github.com/OmarM-Devv/matchlens-analysis/blob/main/docs/adr/0003-aggregate-shots-before-joining.md))
-- A shot with no xG value gets set aside and logged rather than failing the whole batch. Anything else that's malformed rejects the snapshot before a single row is written. ([ADR 0002](https://github.com/OmarM-Devv/matchlens-analysis/blob/main/docs/adr/0002-set-aside-shots-missing-xg.md))
-- 16 integration tests (31 assertions) run against real PostgreSQL in CI. I also ran an outage drill, which found a 130 second hang that I then fixed.
-
-</details>
 
 ### [Rail data pipeline and API](https://github.com/OmarM-Devv/rail-data-pipeline-api): data pipeline on AWS
 
@@ -107,6 +75,38 @@ flowchart LR
 - GitHub Actions gets short-lived AWS credentials through OIDC. The IAM trust policy is pinned to GitHub's immutable subject claim, which uses numeric owner and repo IDs, so only `main` of this repo can deploy. ([ADR 0002](https://github.com/OmarM-Devv/rail-data-pipeline-api/blob/main/docs/adr/0002-github-oidc-with-immutable-subject.md))
 - Terraform strips Windows line endings from the server's start-up script. Without that, a checkout on Windows makes Terraform want to replace the server (found that one out the hard way).
 - The pipeline validates the whole dataset before writing and swaps the files in atomically. The deploy log shows 2,589 stations and 7,767 ticket rows, and `/health` reports how many rows are loaded. ([ADR 0004](https://github.com/OmarM-Devv/rail-data-pipeline-api/blob/main/docs/adr/0004-validate-before-writing-keep-last-good-data.md))
+
+</details>
+
+### [MatchLens](https://github.com/OmarM-Devv/matchlens-analysis): football analysis on a database
+
+[![ci](https://github.com/OmarM-Devv/matchlens-analysis/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/OmarM-Devv/matchlens-analysis/actions/workflows/ci.yml)
+
+I took StatsBomb's free match data for Leicester City's 2015/16 Premier League season, loaded it into PostgreSQL and built a small web app that reports on each match, plus rolling form and home vs away results.
+
+The data gets checked before anything's saved. If something goes wrong nothing is saved at all, so the database never ends up half updated. Form and home vs away results are worked out in SQL, and 16 automated tests run against a real database every time I push, including checks that the totals add up.
+
+<a href="https://github.com/OmarM-Devv/matchlens-analysis"><img src="https://raw.githubusercontent.com/OmarM-Devv/matchlens-analysis/main/docs/images/match-report.png" width="640" alt="MatchLens match report: Manchester City 1–3 Leicester City, 6 February 2016"></a>
+
+<details>
+<summary><strong>Technical details</strong> (how it's built and why)</summary>
+<br>
+
+```mermaid
+flowchart LR
+    src[StatsBomb open data<br/>38 matches] --> load[Loader<br/>validate, then one transaction]
+    load --> db[(PostgreSQL 16<br/>teams, matches, shots)]
+    db --> api[FastAPI<br/>read-only database role]
+    api --> out[Match reports, rolling form,<br/>home vs away]
+    sql[sql/ folder] -.->|schema| load
+    sql -.->|named queries| api
+```
+
+- Each import is validated first, then written in one PostgreSQL transaction under an advisory lock. If it fails, everything rolls back, and if two imports run at once the second one waits instead of clashing. ([ADR 0001](https://github.com/OmarM-Devv/matchlens-analysis/blob/main/docs/adr/0001-single-transaction-with-advisory-lock.md))
+- The schema and named queries live in `sql/`. The Python app loads them by name and has no SQL of its own. ([ADR 0004](https://github.com/OmarM-Devv/matchlens-analysis/blob/main/docs/adr/0004-keep-sql-in-named-sql-files.md))
+- Rolling form uses `ROWS` window frames. Shots are aggregated before joining so points never get double counted, and I checked the query plans with `EXPLAIN ANALYZE`. ([ADR 0003](https://github.com/OmarM-Devv/matchlens-analysis/blob/main/docs/adr/0003-aggregate-shots-before-joining.md))
+- A shot with no xG value gets set aside and logged rather than failing the whole batch. Anything else that's malformed rejects the snapshot before a single row is written. ([ADR 0002](https://github.com/OmarM-Devv/matchlens-analysis/blob/main/docs/adr/0002-set-aside-shots-missing-xg.md))
+- 16 integration tests (31 assertions) run against real PostgreSQL in CI. I also ran an outage drill, which found a 130 second hang that I then fixed.
 
 </details>
 
